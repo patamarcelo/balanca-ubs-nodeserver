@@ -191,7 +191,8 @@ router.get("/", async (req, res) => {
 	console.log("Safra: ", safra, "Ciclo: ", ciclo);
 	let collection = db.collection("aplicacoes");
 	const safra_2025_2026 = "2025/2026"
-	const safra_2026_2027 = "2026/2027"
+	const safra_2026_2027 = "2026/2027";
+	const safra_2027_2028 = "2027/2028"
 	let results = await collection
 		.find({
 			$and: [
@@ -203,6 +204,8 @@ router.get("/", async (req, res) => {
 							"plantations.plantation.harvest_name": safra_2025_2026
 						}, {
 							"plantations.plantation.harvest_name": safra_2026_2027
+						}, {
+							"plantations.plantation.harvest_name": safra_2027_2028
 						}
 					]
 				}, {
@@ -372,6 +375,7 @@ router.get("/data-open-apps-fetch-app", isAuth, async (req, res) => {
 	const safra_2024_2025 = "2024/2025";
 	const safra_2025_2026 = "2025/2026";
 	const safra_2026_2027 = "2026/2027";
+	const safra_2027_2028 = "2027/2028";
 
 	let results = await collection
 		.find(
@@ -385,6 +389,9 @@ router.get("/data-open-apps-fetch-app", isAuth, async (req, res) => {
 					},
 					{
 						"plantations.plantation.harvest_name": safra_2026_2027,
+					},
+					{
+						"plantations.plantation.harvest_name": safra_2027_2028,
 					},
 				],
 				status: "sought",
